@@ -59,7 +59,8 @@ as JXL masters*), the folder and the mode. Enter takes the value shown in
 brackets. The last screen, the review, lists every option with its value:
 **`[d]`** runs the job as a dry run (it shows what would happen and writes
 nothing) and comes back to the review, **`[r]`** runs it. Nothing is deleted
-unless you choose a delete mode and confirm it.
+unless you choose **`[D]`** (convert, then delete the originals) in the mode
+step and confirm it with the current time.
 
 ## Documentation
 
@@ -221,8 +222,8 @@ installed on the PC: jxl-photo was tested with exactly these.
 Before each release is published, `python tests/battery_on_exe.py` runs
 jxl-photo's real-photo battery against the zip GitHub built: real camera
 exports, film scans and JPEGs through all four scripts, every run through
-`jxl-photo.exe` started from a folder named `吾妻山 [app] 100% & co`, and
-the files on disk checked (profiles, pixels, metadata, the delete gates).
+`jxl-photo.exe` started from a folder whose name has Japanese characters,
+brackets, a space, `%` and `&`, and the files on disk checked (profiles, pixels, metadata, the delete gates).
 The release notes give the result; details in
 [How it works](docs/how_it_works.md).
 
