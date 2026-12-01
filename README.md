@@ -2,14 +2,10 @@
 
 [jxl-photo](https://github.com/rsilvabr/jxl-photo) packaged as `jxl-photo.exe`:
 no Python to install, and the tools it calls (cjxl/djxl, ExifTool,
-ImageMagick) come in the same folder. Unzip and run.
+ImageMagick, jxl-thumb) come in the same folder. Unzip and run.
 
-> **If you can use Python, use the Python version.**
-> [jxl-photo](https://github.com/rsilvabr/jxl-photo) itself is what its author
-> runs on their own photo archive every day, so it is by far the more tested
-> of the two. Both pass the same real-photo test battery; the program here
-> is a newer way of packaging the same scripts, meant for people who would
-> rather not install Python and the tools themselves.
+> This is the ready-to-run package. The main project and its full
+> documentation are at [jxl-photo](https://github.com/rsilvabr/jxl-photo).
 
 **Current version: v2.31.0-exe1** (2026-11-23) · packages jxl-photo
 [v2.31.0](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.31.0) ·
@@ -20,35 +16,26 @@ jxl-thumb 0.2.3 ·
 
 ---
 
-## Contents
-
-- [What it is](#what-it-is)
-- [Download and first run](#download-and-first-run) · [Verifying a download](#verifying-a-download)
-- [Command line](#command-line)
-- [Thumbnails in Explorer](#thumbnails-in-explorer)
-- [Where settings, presets and logs go](#where-settings-presets-and-logs-go)
-- [Updating and removing](#updating-and-removing)
-- [What is in the folder](#what-is-in-the-folder)
-- [Good to know](#good-to-know)
-- [Testing](#testing)
-- [Building from source](#building-from-source)
-- [License](#license) · [Acknowledgments](#acknowledgments)
-
----
-
-## What it is
+## What it does
 
 jxl-photo converts photo archives between TIFF/JPEG/PNG and JPEG XL, keeping
-colour profiles and metadata, with safety checks before anything is deleted.
-Everything it does is described in its own
-[README](https://github.com/rsilvabr/jxl-photo#readme) and documentation;
-this repository only packages it:
+colour profiles and metadata, with checks before anything is deleted:
 
-- The jxl-photo scripts inside are **byte-for-byte** those of the
-  jxl-photo release named above. No feature is added or removed.
-- A small launcher starts them, and puts the bundled tools first on `PATH`.
-- Each version of this package names the jxl-photo version it carries
-  (`v2.15.2-exe1` = jxl-photo v2.15.2, first package of it).
+- 16-bit TIFF exports become JXL masters a fraction of the size, and come
+  back as TIFFs in their original profile.
+- JPEGs become smaller JXLs that give the original JPEG back bit for bit.
+- Copies for sharing (a lighter JXL, JPEG or PNG, another profile, resized)
+  are made from the masters.
+- Explorer shows thumbnails of the JXLs, in the right colours.
+
+## This program or the Python scripts?
+
+Both run the same code. The scripts inside the program are byte for byte
+those of the jxl-photo release named above: no feature is added or removed,
+and a conversion gives the same files. The Python version is the one the
+author runs every day. Take this program if you would rather not install
+Python and the tools yourself; take the scripts if you already use Python or
+want to read the code.
 
 ## Download and first run
 
@@ -60,18 +47,44 @@ this repository only packages it:
 3. Double-click **`jxl-photo.exe`**. The interactive wizard opens in a console
    window and asks, step by step, what to convert and how.
 
-The first time, Windows SmartScreen may say *"Windows protected your PC"*:
-the program is not code-signed. Choose **More info → Run anyway**.
+**If Windows says "Windows protected your PC":** that is SmartScreen. The
+program is not code-signed, so Windows does not recognise it. Choose
+**More info → Run anyway**. To check that the
+file is the one GitHub built, see [Verifying a download](#verifying-a-download).
+
+### Your first conversion
+
+In the wizard, pick **1 New job**, then the task (for example *Archive TIFFs
+as JXL masters*), the folder and the mode. Enter takes the value shown in
+brackets. The last screen, the review, lists every option with its value:
+**`[d]`** runs the job as a dry run (it shows what would happen and writes
+nothing) and comes back to the review, **`[r]`** runs it. Nothing is deleted
+unless you choose a delete mode and confirm it.
+
+## Documentation
+
+What jxl-photo does and how to use it is in jxl-photo's documentation. The
+pages most people need:
+
+- [The wizard, screen by screen](https://github.com/rsilvabr/jxl-photo/blob/main/docs/README_jxl_tools.md)
+- [Archive TIFFs as JXL masters, and get them back](https://github.com/rsilvabr/jxl-photo/blob/main/docs/guide_archive_tiffs.md)
+- [Archive JPEGs without loss](https://github.com/rsilvabr/jxl-photo/blob/main/docs/guide_jpeg_archive.md)
+- [Copies for sharing: JXL, JPEG, PNG](https://github.com/rsilvabr/jxl-photo/blob/main/docs/guide_copies.md)
+- [Delete the originals safely](https://github.com/rsilvabr/jxl-photo/blob/main/docs/guide_delete_safely.md)
+- [Common problems and viewers](https://github.com/rsilvabr/jxl-photo/blob/main/docs/troubleshooting.md)
+
+Those pages follow jxl-photo's newest code. What changed since the version
+in your package: [jxl-photo's release notes](https://github.com/rsilvabr/jxl-photo/blob/main/docs/whats_new.md).
 
 ## Verifying a download
 
 Releases since v2.16.2-exe1 are built by GitHub Actions from the tagged code
-([workflow](.github/workflows/release.yml)), not on the author's PC, and
-GitHub records a build attestation for the zip and `jxl-photo.exe`. With the
-[GitHub CLI](https://cli.github.com/):
+([workflow](https://github.com/rsilvabr/jxl-photo-exe/blob/main/.github/workflows/release.yml)),
+not on the author's PC, and GitHub records a build attestation for the zip
+and `jxl-photo.exe`. With the [GitHub CLI](https://cli.github.com/):
 
 ```
-gh attestation verify jxl-photo-2.16.2-exe1-x64.zip --repo rsilvabr/jxl-photo-exe
+gh attestation verify jxl-photo-2.31.0-exe1-x64.zip --repo rsilvabr/jxl-photo-exe
 ```
 
 It names the commit and the workflow run the file came from, and fails for a
@@ -96,14 +109,19 @@ jxl-photo.exe transcode  "F:\Photos" --mode 1     JPEG/PNG <-> JXL  (jxl_jpeg_tr
 
 `jxl-photo.exe encode --help` (and so on) prints every option of that script.
 Each `encode`/`decode`/`recompress`/`transcode` line takes exactly what the
-matching Python script takes: jxl-photo's per-script documentation applies
-word for word — replace `py jxl_tiff_encoder.py` with
-`jxl-photo.exe encode`, and so on.
+matching Python script takes, so jxl-photo's per-script pages apply word for
+word — replace `py jxl_tiff_encoder.py` with `jxl-photo.exe encode`, and so
+on: [encoder](https://github.com/rsilvabr/jxl-photo/blob/main/docs/README_jxl_tiff_encoder.md),
+[decoder](https://github.com/rsilvabr/jxl-photo/blob/main/docs/README_jxl_tiff_decoder.md),
+[recompressor](https://github.com/rsilvabr/jxl-photo/blob/main/docs/README_jxl_recompressor.md),
+[transcoder](https://github.com/rsilvabr/jxl-photo/blob/main/docs/README_jxl_jpeg_transcoder.md).
+Every setting and flag with its default:
+[settings](https://github.com/rsilvabr/jxl-photo/blob/main/docs/settings.md).
 
 A preset can be run from a scheduled task or a shortcut:
 
 ```
-"D:\Programs\jxl-photo\jxl-photo.exe" --run-preset "SYNC PHOTOS"
+"D:\Programs\jxl-photo\jxl-photo.exe" --run-preset "NIGHTLY SYNC"
 ```
 
 ## Thumbnails in Explorer
@@ -115,12 +133,10 @@ profiles such as ProPhoto and Adobe RGB.
 
 The first double-click on `jxl-photo.exe` offers to install it, once
 (`y`/`N`; the answer is remembered), when Explorer has no JXL thumbnail
-handler at all or only Microsoft's JPEG XL extension (included in many
-Windows 11 installs: slow on large photos and not colour-managed, so
-ProPhoto and Adobe RGB photos look washed out). Any other handler, one you
-installed on purpose, is left alone. When the installed jxl-thumb is older
-than the one in the package, it offers the update, once per version. The
-same from a terminal:
+handler at all or only Microsoft's JPEG XL extension (slow on large photos
+and not colour-managed). A handler you installed on purpose is left alone.
+When the installed jxl-thumb is older than the one in the package, it offers
+the update, once per version. The same from a terminal:
 
 ```
 jxl-photo.exe thumbnails status       which handler Explorer uses for JXL
@@ -129,18 +145,14 @@ jxl-photo.exe thumbnails uninstall    remove it
 ```
 
 The install is for the current Windows user only and needs no admin rights:
-the DLL is copied to `%LOCALAPPDATA%\jxl-thumb` (so moving or deleting the
+the DLL is copied to `%LOCALAPPDATA%\jxl-thumb` (moving or deleting the
 program folder does not break it) and registered under
-`HKEY_CURRENT_USER\Software\Classes`. It is exactly what jxl-thumb's own
-`install.cmd` does, and a jxl-thumb installed either way is the same
-install. Thumbnails Windows cached before stay until the cache is cleared:
-`tools\jxl-thumb\clear_thumbnail_cache.cmd`.
-
-Explorer shows only the size and dates of a `.jxl`, no camera, lens or ISO?
-On some Windows 11 builds `.jxl` has no property handler registered.
-`tools\jxl-thumb\enable_explorer_details.cmd` registers Windows' own one (it
-asks for administrator rights once); `disable_explorer_details.cmd` undoes it
-([details](https://github.com/rsilvabr/jxl-thumb#photo-details-in-explorer)).
+`HKEY_CURRENT_USER\Software\Classes`, exactly as jxl-thumb's own
+`install.cmd` does. Old thumbnails Windows cached stay until the cache is
+cleared: `tools\jxl-thumb\clear_thumbnail_cache.cmd`. No camera, lens or ISO
+in Explorer's details for a `.jxl`: see
+[jxl-thumb's page](https://github.com/rsilvabr/jxl-thumb#photo-details-in-explorer)
+(`tools\jxl-thumb\enable_explorer_details.cmd`).
 
 ## Where settings, presets and logs go
 
@@ -168,8 +180,8 @@ the thumbnail offer is kept in `%LOCALAPPDATA%\jxl-photo\exe.json`.
   folder instead, copy `scripts\manifests\` across (presets point at those
   files).
 - **Remove:** run `jxl-photo.exe thumbnails uninstall` if you installed the
-  thumbnails, then delete the folder (with any manifests in it). Settings, logs and
-  the ICC cache stay in the places above until you delete them too.
+  thumbnails, then delete the folder (with any manifests in it). Settings,
+  logs and the ICC cache stay in the places above until you delete them too.
 
 ## What is in the folder
 
@@ -181,7 +193,7 @@ the thumbnail offer is kept in `%LOCALAPPDATA%\jxl-photo\exe.json`.
 | `tools\exiftool\` | ExifTool 13.59 (Windows build) |
 | `tools\imagemagick\` | `magick.exe` 7.1.2-27 portable (Q16-HDRI) and its configuration |
 | `tools\jxl-thumb\` | jxl-thumb 0.2.3 (Explorer thumbnails), with its own install/uninstall scripts |
-| `licenses\` | The licenses of everything above, Python's included (gathered by `build.py` from each download, so the folder is in the package, not in this repository) |
+| `licenses\` | The licenses of everything above, Python's included |
 
 The program always uses its own tools, even when other versions are
 installed on the PC: jxl-photo was tested with exactly these.
@@ -193,9 +205,9 @@ installed on the PC: jxl-photo was tested with exactly these.
   yours quarantines a file, restore it and add the folder as an exception.
 - **Size:** about 200 MB unzipped (85 MB zipped), mostly Python with numpy,
   ImageMagick and ExifTool.
-- **Speed:** the conversions themselves run exactly as fast as with Python
-  (the same cjxl/djxl do the work). Each script start costs a little more, so
-  a run of many small batches is slightly slower.
+- **Speed:** the conversions run as fast as with Python (the same cjxl/djxl
+  do the work). Each script start costs a little more, so a run of many
+  small batches is slightly slower.
 - **Paths:** folders with Japanese or other non-Latin names, brackets,
   spaces, `%`, `&` and paths longer than 260 characters are supported and
   tested, for the photos and for the program's own folder.
@@ -206,25 +218,13 @@ installed on the PC: jxl-photo was tested with exactly these.
 
 ## Testing
 
-`python tests/battery_on_exe.py` runs jxl-photo's real-photo battery
-(`tools/real_photo_battery.py` from a jxl-photo checkout next to this one)
-against the built program: every script run goes through `jxl-photo.exe`, and
-the only cjxl, djxl, exiftool and magick on `PATH` are the bundled ones.
-
-The battery converts real photos (camera exports from 18 cameras and phones,
-film scans, JPEGs of every structure) through all four scripts inside a
-folder named with Japanese, brackets, spaces and `%`, runs the wizard's
-presets end to end, kills runs in the middle of a write, and checks the
-files on disk: colour profiles, pixels, metadata, the delete gates.
-The program itself runs from a copy in a folder named
-`吾妻山 [app] 100% & co` on a drive without 8.3 short names.
-Each release runs it against the zip GitHub built, before the release is
-published; the release notes give the result.
-
-The wizard was also driven key by key through a real console and a real
-double-click: the thumbnail offer (declined, remembered, accepted), a full
-TIFF → JXL conversion with hostile folder and file names, and the
-settings. See [Bug tracking](docs/bug_tracking.md) for what that found.
+Before each release is published, `python tests/battery_on_exe.py` runs
+jxl-photo's real-photo battery against the zip GitHub built: real camera
+exports, film scans and JPEGs through all four scripts, every run through
+`jxl-photo.exe` started from a folder named `吾妻山 [app] 100% & co`, and
+the files on disk checked (profiles, pixels, metadata, the delete gates).
+The release notes give the result; details in
+[How it works](docs/how_it_works.md).
 
 ## Building from source
 
@@ -236,19 +236,18 @@ python build.py
 
 It creates a virtual environment in `.venv` (pinned packages and
 PyInstaller), downloads the jxl-photo tag and the tools (each SHA-256
-checked), and writes `dist\jxl-photo-<version>-x64\` plus its zip. The
-jxl-photo tag and the tool versions are settings at the top of `build.py`.
-Releases run the same `build.py` on GitHub Actions when a `v*-exe*` tag is
-pushed.
-Details: [How it works](docs/how_it_works.md).
+checked), and writes `dist\jxl-photo-<version>-x64\` plus its zip. Releases
+run the same `build.py` on GitHub Actions when a `v*-exe*` tag is pushed.
 
 ## License
 
-MIT for this packaging (see [LICENSE](LICENSE)). The package also contains
-jxl-photo (MIT), libjxl (BSD-3-Clause), ExifTool (the same terms as Perl:
-GPL or Artistic License), ImageMagick (its own Apache-2.0-style license), jxl-thumb (MIT) and
-Python with its libraries (PSF and their own licenses). They are listed in
-`licenses\` and in the PyInstaller-collected notices under `_internal\`.
+MIT for this packaging (see
+[LICENSE](https://github.com/rsilvabr/jxl-photo-exe/blob/main/LICENSE)). The
+package also contains jxl-photo (MIT), libjxl (BSD-3-Clause), ExifTool (the
+same terms as Perl: GPL or Artistic License), ImageMagick (its own
+Apache-2.0-style license), jxl-thumb (MIT) and Python with its libraries
+(PSF and their own licenses). They are listed in `licenses\` and in the
+PyInstaller-collected notices under `_internal\`.
 
 ## Acknowledgments
 
