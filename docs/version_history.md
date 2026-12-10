@@ -114,7 +114,7 @@ stable package before it is v2.30.1-exe1.
 *2026-11-14.* Pre-release: the second test release of jxl-photo v2.30.2,
 superseded by v2.30.2-exe1. The last stable package before it is v2.30.1-exe1.
 
-- jxl-photo [v2.30.2-rc2](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.30.2-rc2):
+- jxl-photo [v2.30.2-rc2](https://github.com/rsilvabr/jxl-photo/commit/dacc939786148f97faf23b0dc43e135f423127cf):
   resized copies, sRGB JXL copies, decoded TIFFs and the check before a
   delete no longer write a full-size temporary image (about 230 MB for a
   45 MP photo); each master is written once instead of seven times; planning
@@ -128,7 +128,7 @@ superseded by v2.30.2-exe1. The last stable package before it is v2.30.1-exe1.
 *2026-11-14.* Pre-release: a test release of jxl-photo v2.30.2. The last
 stable package is v2.30.1-exe1.
 
-- jxl-photo [v2.30.2-rc1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.30.2-rc1):
+- jxl-photo [v2.30.2-rc1](https://github.com/rsilvabr/jxl-photo/commit/85a357cfac958eaa5031d73294a26f65f45e428d):
   the full-size image an Explorer thumbnail is made from stays in memory; it
   used to be a temporary file of about 270 MB for a 45 MP photo, once per
   output. The thumbnails come out byte for byte the same, much faster when
@@ -174,7 +174,7 @@ last stable package is v2.30.0-exe1.
   build, its GitHub build attestation checked. It carries security fixes,
   among them a bumped Brotli (CVE-2026-111497). Masters, copies, sizes and
   quality come out the same as with 0.12.0 (measured on nine photos and scans).
-- jxl-photo [v2.30.1-rc2](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.30.1-rc2):
+- jxl-photo [v2.30.1-rc2](https://github.com/rsilvabr/jxl-photo/commit/899f7bc4bc07e75f47fb733b1ca6dec218fc04b4):
   with libjxl 0.13, a lossless JPEG → JXL archive is still rebuilt bit for bit
   by every libjxl since 0.11 (0.13 would otherwise mark 4:4:4 and gray JPEGs in
   a way older versions rebuild wrong), and a lossy encode keeps an all-opaque
@@ -189,7 +189,7 @@ stable package is v2.30.0-exe1. Test releases are now named `-rcN` (release
 candidate) instead of `_betaN`: the name is what each file converted with the
 program records in its history.
 
-- jxl-photo [v2.30.1-rc1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.30.1-rc1):
+- jxl-photo [v2.30.1-rc1](https://github.com/rsilvabr/jxl-photo/commit/e61356432e664a412b8bce145d87fab01a10c7ee):
   the wizard's manifest check and delete preview read every option the run
   gets (a resize, the output folder name, the expert flags); a manifest row
   whose Source is a single file runs in mode 2 with an empty Destination; the
@@ -217,7 +217,7 @@ program records in its history.
 
 *2026-11-13, pre-release. Superseded by v2.30.0-exe1. The last stable package before it is v2.29.1-exe1.*
 
-- jxl-photo [v2.30.0_beta1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.30.0_beta1):
+- jxl-photo [v2.30.0_beta1](https://github.com/rsilvabr/jxl-photo/commit/f7ee16bec6b6ebdbe007e38fe5ae8c570d5998ad):
   each file's metadata is written by one ExifTool process instead of several
   (archiving a TIFF takes about half the time); a shortened flag such as
   `--work 4` is refused (the program's own commands are written in full);
@@ -244,7 +244,7 @@ program records in its history.
 
 *2026-11-12, pre-release. The last stable package is v2.28.0-exe1.*
 
-- jxl-photo [v2.29.0_beta1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.29.0_beta1):
+- jxl-photo [v2.29.0_beta1](https://github.com/rsilvabr/jxl-photo/commit/f31f5caa18ab1425c4e5f95a065b54f3b9482caa):
   the code its five scripts share now lives in one file,
   `jxl_photo_common.py`, which ships next to them in `scripts\`. Nothing
   changes in what the program does with your photos, and there is nothing to
