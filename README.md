@@ -7,8 +7,8 @@ ImageMagick, jxl-thumb) come in the same folder. Unzip and run.
 > This is the ready-to-run package. The main project and its full
 > documentation are at [jxl-photo](https://github.com/rsilvabr/jxl-photo).
 
-**Current version: v2.31.0-exe1** (2026-11-23) · packages jxl-photo
-[v2.31.0](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.31.0) ·
+**Current version: v2.31.1-exe1** (2026-12-11) · packages jxl-photo
+[v2.31.1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.31.1) ·
 libjxl 0.13.0 · ExifTool 13.59 · ImageMagick 7.1.2-27 (Q16-HDRI) ·
 jxl-thumb 0.2.3 ·
 [All releases](docs/version_history.md) · [How it works](docs/how_it_works.md) ·
@@ -85,7 +85,7 @@ not on the author's PC, and GitHub records a build attestation for the zip
 and `jxl-photo.exe`. With the [GitHub CLI](https://cli.github.com/):
 
 ```
-gh attestation verify jxl-photo-2.31.0-exe1-x64.zip --repo rsilvabr/jxl-photo-exe
+gh attestation verify jxl-photo-2.31.1-exe1-x64.zip --repo rsilvabr/jxl-photo-exe
 ```
 
 It names the commit and the workflow run the file came from, and fails for a

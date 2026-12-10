@@ -6,7 +6,8 @@ in [its version history](https://github.com/rsilvabr/jxl-photo/blob/main/docs/ve
 
 | Version | Date | jxl-photo | Highlights |
 |---------|------|-----------|------------|
-| **[v2.31.0-exe1](#v2310-exe1)** | 2026-11-23 | v2.31.0 | jxl-photo v2.31.0: archiving, decoding and deleting about a fifth faster with the same files, sRGB copies 8–38 % faster, safer deletes, VueScan RGB + infrared scans fixed, exact EXIF values; the launcher checks the temp folder before the thumbnail offer |
+| **[v2.31.1-exe1](#v2311-exe1)** | 2026-12-11 | v2.31.1 | jxl-photo v2.31.1: damaged TIFFs, JPEGs and PNGs are errors, never converted nor deleted; an integrity record in every master; every output read back and its metadata compared with its source's, what it cannot hold keeps the source; EXIF and XMP carried as stored; deletes compare pixels first |
+| [v2.31.0-exe1](#v2310-exe1) | 2026-11-23 | v2.31.0 | jxl-photo v2.31.0: archiving, decoding and deleting about a fifth faster with the same files, sRGB copies 8–38 % faster, safer deletes, VueScan RGB + infrared scans fixed, exact EXIF values; the launcher checks the temp folder before the thumbnail offer |
 | [v2.30.2-exe1](#v2302-exe1) | 2026-11-15 | v2.30.2 | jxl-photo v2.30.2: copies and decodes take between half and a third of the time for a 45 MP photo; far less written to the disk (archiving a 45 MP photo: 79 MB instead of 520 MB); the same files byte for byte |
 | [v2.30.2-rc2-exe1](#v2302-rc2-exe1) | 2026-11-14 | v2.30.2-rc2 | Pre-release. jxl-photo v2.30.2-rc2: copies, decoded TIFFs and the check before a delete without a full-size temporary image; each master written once; planning reads a few KB per JXL; the same files byte for byte |
 | [v2.30.2-rc1-exe1](#v2302-rc1-exe1) | 2026-11-14 | v2.30.2-rc1 | Pre-release. jxl-photo v2.30.2-rc1: Explorer thumbnails no longer write the whole photo to the temp folder (the same thumbnails, much faster on a slow temp disk) |
@@ -51,6 +52,25 @@ in [its version history](https://github.com/rsilvabr/jxl-photo/blob/main/docs/ve
 | [v2.15.2-exe1](#v2152-exe1) | 2026-10-22 | v2.15.2 | First package (experimental) |
 
 ---
+
+## v2.31.1-exe1
+
+*2026-12-11.* The stable package after v2.31.0-exe1.
+
+- jxl-photo [v2.31.1](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.31.1):
+  a damaged or cut-short TIFF, JPEG or PNG is an error, never converted nor
+  deleted; every master carries an integrity record of its picture data;
+  every output is read back and its metadata compared with its source's, and
+  what an output cannot hold is said per file and keeps the source; EXIF and
+  XMP are carried as stored (maker notes whole, no tag added); a JPEG, PNG or
+  JXL is deleted only after its pixels are compared. Do not recompress with an
+  older version what this one wrote, and a few command lines behave
+  differently — see jxl-photo's
+  [upgrading notes](https://github.com/rsilvabr/jxl-photo/blob/v2.31.1/docs/upgrading.md);
+  otherwise unzip over the old folder as usual.
+- Same tools as v2.31.0-exe1 (libjxl 0.13.0, ExifTool 13.59, ImageMagick
+  7.1.2-27, jxl-thumb 0.2.3). ExifTool 13.59 is above the 12.71 that
+  jxl-photo v2.31.1 asks for.
 
 ## v2.31.0-exe1
 
