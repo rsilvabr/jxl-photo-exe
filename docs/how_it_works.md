@@ -46,7 +46,7 @@ start inherit the same `PATH`.
 | Tool | Source | Notes |
 |---|---|---|
 | cjxl, djxl, jxlinfo | libjxl 0.13.0 official `jxl-x64-windows-static.7z` (its GitHub build attestation checked) | static, no DLLs |
-| ExifTool 13.59 | the official Windows build | `exiftool(-k).exe` is renamed `exiftool.exe`: the `(-k)` name waits for a key press after every call |
+| ExifTool 13.59 | the official Windows build (from the Internet Archive's copy of exiftool.org, the same SHA-256: SourceForge keeps only newer versions) | `exiftool(-k).exe` is renamed `exiftool.exe`: the `(-k)` name waits for a key press after every call |
 | ImageMagick 7.1.2-27 | official portable Q16-HDRI x64 | only `magick.exe` and its `.xml`/`.icc` configuration; the other programs in the archive are aliases of it |
 | jxl-thumb 0.2.3 | its GitHub release zip | not on `PATH`: an Explorer thumbnail handler, installed only on request (below) |
 

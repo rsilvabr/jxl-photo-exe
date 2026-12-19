@@ -29,8 +29,10 @@ TOOLS = {
     "libjxl": ("https://github.com/libjxl/libjxl/releases/download/v0.13.0/"
                "jxl-x64-windows-static.7z",
                "d97b753ffcd0f992db2ab3ef7e896a6ba425cafe8332e5e6df6376f70e2b9ada"),
-    "exiftool": ("https://sourceforge.net/projects/exiftool/files/"
-                 "exiftool-13.59_64.zip/download",
+    # SourceForge keeps only the newer ExifTool releases: 13.59 comes from
+    # the Internet Archive's copy of exiftool.org, the same file (SHA-256).
+    "exiftool": ("https://web.archive.org/web/20260529235244id_/"
+                 "https://exiftool.org/exiftool-13.59_64.zip",
                  "44b512b25af500724ba579d0a53c8fc5851628b692dd5e5d94ae4a15c2cba9ec"),
     "imagemagick": ("https://github.com/ImageMagick/ImageMagick/releases/download/"
                     "7.1.2-27/ImageMagick-7.1.2-27-portable-Q16-HDRI-x64.7z",

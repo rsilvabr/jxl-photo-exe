@@ -92,7 +92,8 @@ It names the commit and the workflow run the file came from, and fails for a
 file that was not built there. The bundled `tools\jxl-thumb\jxl_thumb.dll`
 carries its own attestation (`--repo rsilvabr/jxl-thumb`), and every other
 tool is downloaded by `build.py` from its official release with a SHA-256
-check.
+check (ExifTool 13.59 from the Internet Archive's copy of exiftool.org, as
+SourceForge keeps only newer versions: the same file).
 
 ## Command line
 
