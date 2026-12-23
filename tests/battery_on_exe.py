@@ -90,6 +90,7 @@ def main():
     bundled = [str(tools / "libjxl"), str(exiftool_dir), str(tools / "imagemagick")]
     os.environ["PATH"] = os.pathsep.join(bundled + kept)
     os.environ["MAGICK_HOME"] = str(tools / "imagemagick")
+    os.environ["JXLPHOTO_PROGRAMS"] = ""       # the tools of the package, never a choice made on this PC
     for t in TOOL_EXES:
         found = shutil.which(t)
         assert found and (Path(found).resolve().is_relative_to(app.resolve())

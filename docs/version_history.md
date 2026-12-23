@@ -6,7 +6,8 @@ in [its version history](https://github.com/rsilvabr/jxl-photo/blob/main/docs/ve
 
 | Version | Date | jxl-photo | Highlights |
 |---------|------|-----------|------------|
-| **[v2.31.2-exe1](#v2312-exe1)** | 2026-12-20 | v2.31.2 | jxl-photo v2.31.2: the same files from the same command lines; every photo that did not become a perfect JXL is named, with its reason; on request its original is copied (or, TIFFs in a run that deletes, moved) beside its JXL; the transcoder checks the pixels of every lossy JXL it writes; a layered TIFF with private data converts again |
+| **[v2.31.3-exe1](#v2313-exe1)** | 2026-12-23 | v2.31.3 | jxl-photo v2.31.3: a smaller copy never replaces its master, and a second photo of the same name is refused; `setup` lets another libjxl, ExifTool or ImageMagick than the bundled one run; a closer look at the pixels before a TIFF is deleted |
+| [v2.31.2-exe1](#v2312-exe1) | 2026-12-20 | v2.31.2 | jxl-photo v2.31.2: the same files from the same command lines; every photo that did not become a perfect JXL is named, with its reason; on request its original is copied (or, TIFFs in a run that deletes, moved) beside its JXL; the transcoder checks the pixels of every lossy JXL it writes; a layered TIFF with private data converts again |
 | [v2.31.1-exe1](#v2311-exe1) | 2026-12-11 | v2.31.1 | jxl-photo v2.31.1: damaged TIFFs, JPEGs and PNGs are errors, never converted nor deleted; an integrity record in every master; every output read back and its metadata compared with its source's, what it cannot hold keeps the source; EXIF and XMP carried as stored; deletes compare pixels first |
 | [v2.31.0-exe1](#v2310-exe1) | 2026-11-23 | v2.31.0 | jxl-photo v2.31.0: archiving, decoding and deleting about a fifth faster with the same files, sRGB copies 8–38 % faster, safer deletes, VueScan RGB + infrared scans fixed, exact EXIF values; the launcher checks the temp folder before the thumbnail offer |
 | [v2.30.2-exe1](#v2302-exe1) | 2026-11-15 | v2.30.2 | jxl-photo v2.30.2: copies and decodes take between half and a third of the time for a 45 MP photo; far less written to the disk (archiving a 45 MP photo: 79 MB instead of 520 MB); the same files byte for byte |
@@ -53,6 +54,27 @@ in [its version history](https://github.com/rsilvabr/jxl-photo/blob/main/docs/ve
 | [v2.15.2-exe1](#v2152-exe1) | 2026-10-22 | v2.15.2 | First package (experimental) |
 
 ---
+
+## v2.31.3-exe1
+
+*2026-12-23.* The stable package after v2.31.2-exe1.
+
+- jxl-photo [v2.31.3](https://github.com/rsilvabr/jxl-photo/releases/tag/v2.31.3):
+  a smaller copy of a JXL (a `--depth 8` or `--none` decode, a resized export)
+  is no longer encoded over its master, and another photo under the name of an
+  existing JXL is refused: both files stay, and the run ends with exit code 1;
+  scans without a capture time are compared too in a run that deletes;
+  SilverFast scans with a camera's name decode without an extra flag; up to
+  distance 0.25 the check before a TIFF is deleted looks at the worst part of
+  the picture. See jxl-photo's
+  [upgrading notes](https://github.com/rsilvabr/jxl-photo/blob/v2.31.3/docs/upgrading.md);
+  otherwise unzip over the old folder as usual.
+- `jxl-photo.exe setup` can choose another libjxl, ExifTool or ImageMagick than
+  the ones in the package. Without a choice, the ones in the package run, as
+  before.
+- Same tools as v2.31.2-exe1 (libjxl 0.13.0, ExifTool 13.59, ImageMagick
+  7.1.2-27, jxl-thumb 0.2.3). ExifTool 13.59 is above the 12.71 that
+  jxl-photo v2.31.3 asks for.
 
 ## v2.31.2-exe1
 
